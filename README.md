@@ -6,7 +6,7 @@ A Mac assistant that sees your screen, does things for you, and shows you how. N
 
 **Open it. Ask something. Watch it happen. Keep working.**
 
-See it work at [kumoro.app](https://kumoro.app). Something broken, or an idea? [Send feedback](https://kumoro.app/feedback).
+[Watch the film](https://youtu.be/6vfqwrD1OPA) (4 minutes), or see more at [kumoro.app](https://kumoro.app). Something broken, or an idea? [Send feedback](https://kumoro.app/feedback).
 
 ## Quick start
 
