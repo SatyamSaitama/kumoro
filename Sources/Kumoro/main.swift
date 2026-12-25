@@ -54,6 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let p = app.lastRunProblem { app.record("last_run.\(p.kind == .crashed ? "crashed" : "froze")", p.during ?? "") }
         HangDetector.shared.start()
         UISound.warmUp()
+        Task { await ScreenGuide.warmUp() }
         MemoryGuard.shared.start()
         installMainMenu()
         _ = ScreenContextService.shared  // start tracking the app you were using

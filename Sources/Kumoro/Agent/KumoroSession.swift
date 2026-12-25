@@ -6266,9 +6266,13 @@ final class KumoroSession {
         var errorDescription: String? { "Kumoro couldn't read the screen in time. Try again." }
     }
 
+    /// The very first look can come while macOS is still preparing text recognition, so it gets longer.
+    nonisolated static func lookLimit(_ limit: Double, ready: Bool) -> Double { ready || limit < 15 ? limit : 60 }
+
     /// A look that never returns must not leave Kumoro "Thinking" forever. (A task group would wait for the stuck
     /// child, so this races two unstructured tasks and takes whichever finishes first.)
-    private func withLookTimeout(_ seconds: Double, _ body: @escaping @MainActor () async throws -> KumoroLook) async throws -> KumoroLook {
+    private func withLookTimeout(_ limit: Double, _ body: @escaping @MainActor () async throws -> KumoroLook) async throws -> KumoroLook {
+        let seconds = Self.lookLimit(limit, ready: ScreenGuide.ready)
         final class Once: @unchecked Sendable {
             private let lock = NSLock()
             private var done = false

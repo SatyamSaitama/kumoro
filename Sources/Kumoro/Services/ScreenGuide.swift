@@ -29,6 +29,27 @@ struct GuideResult {
 /// Turns "where is X / circle Y" into marks drawn on the screen. On-device OCR supplies exact
 /// positions for anything with text; a vision model can also mark icons by coordinates.
 enum ScreenGuide {
+    /// True once macOS has text recognition ready for this app.
+    @MainActor private(set) static var ready = false
+
+    /// The first time a new app reads text, macOS spends about 20 seconds preparing the recognizer. Doing it at launch,
+    /// on a picture with words in it, keeps that wait out of the first request.
+    @MainActor static func warmUp() async {
+        guard !ready, let picture = warmUpPicture() else { return }
+        _ = await elements(from: picture)
+        ready = true
+    }
+
+    static func warmUpPicture() -> CGImage? {
+        guard let ctx = CGContext(data: nil, width: 1920, height: 1080, bitsPerComponent: 8, bytesPerRow: 0,
+                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        ctx.setFillColor(.white)
+        ctx.fill(CGRect(x: 0, y: 0, width: 1920, height: 1080))
+        ctx.textPosition = CGPoint(x: 200, y: 500)
+        CTLineDraw(CTLineCreateWithAttributedString(NSAttributedString(string: "Getting ready to read", attributes: [.font: NSFont.systemFont(ofSize: 48)])), ctx)
+        return ctx.makeImage()
+    }
+
     static func elements(from image: CGImage) async -> [ScreenElement] {
         await Task.detached(priority: .userInitiated) {
             let req = VNRecognizeTextRequest()
