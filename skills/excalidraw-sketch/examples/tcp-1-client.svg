@@ -1,0 +1,5 @@
+<svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+<text x="500" y="60" font-size="36" text-anchor="middle">TCP handshake</text>
+<rect x="60" y="120" width="160" height="300" rx="10" stroke="#1971c2" fill="#a5d8ff"/>
+<text x="140" y="280" font-size="24" text-anchor="middle" fill="#1971c2">Client</text>
+</svg>

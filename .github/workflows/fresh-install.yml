@@ -1,0 +1,61 @@
+# Installs Kumoro the way a new user does, on Macs that have never seen it, with only Apple's Command Line Tools.
+name: Fresh install
+on:
+  push:
+    branches: [main]
+    paths: [Sources/**, Resources/**, scripts/**, install.sh, Package.swift, .github/workflows/fresh-install.yml]
+  workflow_dispatch:
+    inputs:
+      public_link:
+        description: Install from the public link instead of this checkout
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+        tools: [CommandLineTools]
+        include:
+          # GitHub has no macOS 14 Macs any more. This builds with the newest tools a macOS 14 Mac can have.
+          - { os: macos-15, tools: Xcode_16.2.app }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the Command Line Tools, not Xcode
+        run: |
+          ls -d /Applications/Xcode_1*.app || true
+          tools="${{ matrix.tools }}"
+          [ "$tools" = CommandLineTools ] && sudo xcode-select -s /Library/Developer/CommandLineTools || sudo xcode-select -s "/Applications/$tools"
+          sw_vers; xcode-select -p; swift --version; xcrun --show-sdk-version
+      - name: Install
+        run: |
+          if [ "${{ inputs.public_link }}" = true ]; then
+            curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/main/install.sh | zsh
+          else
+            KUMORO_SOURCE="file://$PWD" ./install.sh
+          fi
+      - name: It opens and stays open
+        run: |
+          sleep 15
+          pgrep -fl "/Applications/Kumoro.app/Contents/MacOS/Kumoro"
+          codesign --verify --strict /Applications/Kumoro.app
+          du -sh /Applications/Kumoro.app
+          screencapture -x screen.png || true
+          ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i kumoro && exit 1 || true
+      - name: Installing again updates it
+        if: matrix.os == 'macos-15' && matrix.tools == 'CommandLineTools'
+        run: |
+          KUMORO_SOURCE="file://$PWD" ./install.sh
+          sleep 8
+          pgrep -fl "/Applications/Kumoro.app/Contents/MacOS/Kumoro"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screen-${{ matrix.os }}-${{ matrix.tools }}
+          path: screen.png
+          if-no-files-found: ignore

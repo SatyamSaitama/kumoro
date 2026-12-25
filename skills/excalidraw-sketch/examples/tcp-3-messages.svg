@@ -1,0 +1,8 @@
+<svg viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+<line x1="230" y1="180" x2="770" y2="220" stroke="#e03131" data-arrow="end"/>
+<text x="500" y="185" font-size="20" text-anchor="middle" fill="#e03131">SYN</text>
+<line x1="770" y1="260" x2="230" y2="300" stroke="#f08c00" data-arrow="end"/>
+<text x="500" y="265" font-size="20" text-anchor="middle" fill="#f08c00">SYN-ACK</text>
+<line x1="230" y1="340" x2="770" y2="380" stroke="#1e1e1e" data-arrow="end"/>
+<text x="500" y="345" font-size="20" text-anchor="middle">ACK</text>
+</svg>

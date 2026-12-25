@@ -1,0 +1,16 @@
+SAY: Here's how DNS works.
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+  <text x="500" y="50" font-size="36" text-anchor="middle" fill="#1e1e1e">How DNS works</text>
+  <rect x="60" y="200" width="180" height="110" rx="12" stroke="#1971c2" fill="#a5d8ff" stroke-width="3"/>
+  <text x="150" y="262" font-size="22" text-anchor="middle" fill="#1971c2">Browser</text>
+  <line x1="250" y1="255" x2="400" y2="255" stroke="#1e1e1e" stroke-width="3" data-arrow="end"/>
+  <circle cx="500" cy="255" r="85" stroke="#2f9e44" fill="#b2f2bb" fill-opacity="0.3"/>
+  <text x="500" y="262" font-size="22" text-anchor="middle" fill="#2f9e44">Resolver</text>
+  <path d="M590 255 C 650 150, 720 150, 770 220" stroke="#e03131" stroke-width="3" fill="none" data-arrow="end"/>
+  <g transform="translate(760,220) rotate(10)">
+    <polygon points="0,0 160,0 160,90 0,90" stroke="#f08c00" fill="#ffec99"/>
+    <text x="80" y="52" font-size="20" text-anchor="middle">Name server</text>
+  </g>
+  <path d="M100 450 a 40 40 0 1 0 80 0 a 40 40 0 1 0 -80 0 Z" stroke="#9c36b5" stroke-dasharray="6 4"/>
+  <text x="500" y="520" font-size="24" text-anchor="middle" fill="#1e1e1e">Takeaway: names become IP addresses</text>
+</svg>

@@ -1,0 +1,167 @@
+{
+  "note": "Open-licensed assets for Kumoro's drawings, lessons and notes. Built by scripts/build_notes_assets.py.",
+  "sets": [
+    {
+      "name": "Lucide",
+      "version": "1.93.0",
+      "license": "ISC",
+      "style": "stroke",
+      "source": "https://lucide.dev",
+      "attribution": "Lucide Contributors",
+      "id": "lucide",
+      "count": 2523,
+      "file": "library/lucide.json"
+    },
+    {
+      "name": "Tabler Icons",
+      "version": "3.59.0",
+      "license": "MIT",
+      "style": "stroke",
+      "source": "https://tabler.io/icons",
+      "attribution": "Pawe\u0142 Kuna",
+      "id": "tabler",
+      "count": 5683,
+      "file": "library/tabler.json"
+    },
+    {
+      "name": "Phosphor Icons",
+      "version": "2.1.1",
+      "license": "MIT",
+      "style": "fill",
+      "source": "https://phosphoricons.com",
+      "attribution": "Phosphor Icons",
+      "id": "phosphor",
+      "count": 1512,
+      "file": "library/phosphor.json"
+    },
+    {
+      "name": "Healthicons",
+      "version": "3.1.0",
+      "license": "CC0-1.0",
+      "style": "fill",
+      "source": "https://healthicons.org",
+      "attribution": "Healthicons (Resolve to Save Lives)",
+      "id": "healthicons",
+      "count": 776,
+      "file": "library/healthicons.json"
+    },
+    {
+      "name": "Bioicons (CC0 collection)",
+      "license": "CC0-1.0",
+      "style": "illustration",
+      "source": "https://bioicons.com",
+      "attribution": "Bioicons contributors (per-item author in the set file)",
+      "authors": {
+        "Simon D\u00fcrr": 31,
+        "ASE": 4,
+        "jaiganesh": 4,
+        "Daniel-Marcos": 4,
+        "Glauco-Nobrega": 1,
+        "EwaOz": 2,
+        "Marnie-Maddock": 2,
+        "JhonnyXC": 1,
+        "Xi-Chen": 6,
+        "James-Lloyd": 7,
+        "Pauline Franz": 2,
+        "Emmett Leddin": 25,
+        "EmilyADaniel": 4,
+        "umasstr": 9,
+        "Samuel-Nestor-Meckoni": 7,
+        "Derek-Croote": 4,
+        "fang-fang-yang": 1,
+        "Marcel Tisch": 43,
+        "B Gideon-Bergheim": 32,
+        "nUll": 1,
+        "Hanna": 1,
+        "OpenClipart": 48,
+        "Python": 1,
+        "Francois Chollet": 1,
+        "Google": 1,
+        "Rust": 1,
+        "fang-fangyang": 1,
+        "Julia": 1,
+        "UNECE": 10,
+        "Erick-Hern\u00e1ndez-L\u00f3pez": 3,
+        "David-Eccles gringer-": 31,
+        "Galaxy": 1,
+        "PubChem": 1,
+        "B-Gideon-Bergheim": 5,
+        "Fabian-Mikulasch": 1,
+        "va": 1,
+        "Fang-fang-yang-": 1,
+        "Jan-Clusmann": 1,
+        "Gromacs": 1,
+        "Gina-Vong": 4,
+        "Geomicrobio": 2,
+        "KeHan": 8,
+        "Ewa-Oz": 1,
+        "Bilyana-Popova": 1,
+        "Ben-Murrell": 3,
+        "Bruno-Hern\u00e1ez": 1,
+        "Marius-Mathies": 1,
+        "yangzs": 1,
+        "PacBio": 8,
+        "NCBI": 1,
+        "Cl\u00e9ber-Gomes": 1,
+        "Jan-Jezierski": 1,
+        "Riccardo-Iacovelli": 1,
+        "kehan": 1,
+        "FGC": 1,
+        "Graham-Delafield": 1,
+        "Luis-Vollmers": 1,
+        "Xavax": 5
+      },
+      "id": "bioicons",
+      "count": 344,
+      "file": "library/bioicons.json"
+    }
+  ],
+  "fonts": [
+    {
+      "family": "architectsdaughter",
+      "files": [
+        "ArchitectsDaughter-Regular.ttf"
+      ],
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/architectsdaughter",
+      "use": "Technical drawings"
+    },
+    {
+      "family": "caveat",
+      "files": [
+        "Caveat-Variable.ttf"
+      ],
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/caveat",
+      "use": "Notes and labels"
+    },
+    {
+      "family": "caveatbrush",
+      "files": [
+        "CaveatBrush-Regular.ttf"
+      ],
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/caveatbrush",
+      "use": "Headings"
+    },
+    {
+      "family": "kalam",
+      "files": [
+        "Kalam-Bold.ttf",
+        "Kalam-Regular.ttf"
+      ],
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/kalam",
+      "use": "Body handwriting"
+    },
+    {
+      "family": "patrickhand",
+      "files": [
+        "PatrickHand-Regular.ttf"
+      ],
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts/tree/main/ofl/patrickhand",
+      "use": "Neat notebook writing"
+    }
+  ]
+}

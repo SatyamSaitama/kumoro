@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>dev.kumoro.app</string>
+	<key>CFBundleName</key><string>Kumoro</string>
+	<key>CFBundleDisplayName</key><string>Kumoro</string>
+	<key>CFBundleExecutable</key><string>Kumoro</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.0.0</string>
+	<key>CFBundleVersion</key><string>3</string>
+	<key>LSMinimumSystemVersion</key><string>14.0</string>
+	<key>LSUIElement</key><true/>
+	<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSPrincipalClass</key><string>NSApplication</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Kumoro uses the microphone only while you hold push-to-talk or click the mic, to turn your speech into text. Audio is never saved.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Kumoro opens the camera when you ask it to look at you or at something you’re holding up. You always see the live view, pictures go to the AI you chose when you ask, and nothing is saved.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Kumoro reads the document you're viewing, only when you ask about it, so it can answer about the whole file. Nothing is uploaded.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Kumoro reads the document you're viewing, only when you ask about it, so it can answer about the whole file. Nothing is uploaded.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Kumoro reads the document you're viewing, only when you ask about it, so it can answer about the whole file. Nothing is uploaded.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Kumoro controls apps you ask it to — Music, Spotify, Finder, Reminders, Notes, your browser and System Events (dark mode, lock) — only when you ask.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Kumoro looks up the person you name when you ask it to text or call someone, then drafts the message or call for you to confirm. Contacts aren’t stored or sent anywhere.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Kumoro reads your calendar for your daily briefing and to give you a heads-up before meetings, with the join link.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Kumoro reads and adds reminders when you ask, and includes today's in your briefing.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Kumoro turns Bluetooth on or off and connects your devices (like AirPods) when you ask it to.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Your speech is transcribed on this Mac by macOS on-device recognition. Audio isn’t sent anywhere unless you allow server recognition in Settings › Voice.</string>
+</dict>
+</plist>
