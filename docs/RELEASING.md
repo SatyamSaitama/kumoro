@@ -2,6 +2,13 @@
 
 This checklist covers packaging, signing, notarizing, and verifying public macOS releases.
 
+## Publishing a version
+
+1. Raise `CFBundleShortVersionString` and `CFBundleVersion` in `Resources/Info.plist` and push that to `main`.
+2. Push a tag with the same version: `git tag v1.0.2 && git push origin v1.0.2`.
+
+`.github/workflows/release.yml` builds the app, installs it on Macs without Apple's developer tools, and publishes it only if that works. `install.sh` always downloads the newest published version.
+
 ## Local DMG packaging
 
 ```sh

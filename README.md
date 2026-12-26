@@ -14,7 +14,9 @@ A Mac assistant that sees your screen, does things for you, and shows you how. N
 curl -fsSL https://raw.githubusercontent.com/SatyamSaitama/kumoro/main/install.sh | zsh
 ```
 
-It builds Kumoro on your Mac, puts it in Applications and opens it. Run it again to update. From a copy of the code:
+It downloads Kumoro, puts it in Applications and opens it. Run it again to update. GitHub builds that app from this code, in public, in [Actions](https://github.com/SatyamSaitama/kumoro/actions/workflows/release.yml).
+
+To build it yourself, with Apple's Command Line Tools:
 
 ```sh
 ./scripts/build_app.sh release    # builds & ad-hoc signs build/Kumoro.app
