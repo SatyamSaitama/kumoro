@@ -51,9 +51,10 @@ jobs:
         with: { name: Kumoro, path: ready }
       - name: Take Apple's tools away, like on a new Mac
         run: |
-          sudo mkdir /tools && sudo mv /Applications/Xcode*.app /Library/Developer/CommandLineTools /tools/
+          away="$RUNNER_TEMP/away"; mkdir "$away"
+          sudo mv /Applications/Xcode*.app /Library/Developer/CommandLineTools "$away/"
           sudo xcode-select --reset || true
-          ! xcrun --find swift
+          if xcrun --find swift; then echo "Apple's tools are still here"; exit 1; fi
       - name: Install
         run: time KUMORO_ZIP="file://$PWD/ready/Kumoro.zip" ./install.sh
       - name: It opens and stays open
@@ -61,7 +62,7 @@ jobs:
           sleep 15
           pgrep -fl "/Applications/Kumoro.app/Contents/MacOS/Kumoro"
           codesign --verify --strict /Applications/Kumoro.app
-          ! ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i kumoro
+          if ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i kumoro; then echo "it crashed"; exit 1; fi
       - name: Installing again updates it
         run: |
           KUMORO_ZIP="file://$PWD/ready/Kumoro.zip" ./install.sh
@@ -70,7 +71,7 @@ jobs:
       - name: A damaged download is refused
         run: |
           mkdir bad && cp ready/Kumoro.zip.sha256 bad/ && head -c 1000000 ready/Kumoro.zip > bad/Kumoro.zip
-          ! KUMORO_ZIP="file://$PWD/bad/Kumoro.zip" ./install.sh
+          if KUMORO_ZIP="file://$PWD/bad/Kumoro.zip" ./install.sh; then echo "it accepted a damaged download"; exit 1; fi
           pgrep -fl "/Applications/Kumoro.app/Contents/MacOS/Kumoro"
   publish:
     if: github.ref_type == 'tag'
