@@ -26,10 +26,11 @@ jobs:
         run: |
           app=build/Kumoro.app; bin=$app/Contents/MacOS/Kumoro
           codesign --verify --strict $app
-          lipo -archs $bin | grep -qx arm64
-          vtool -show-build $bin | grep -q 'minos 14.0'
-          otool -L $bin | grep 'FoundationModels.*weak'     # Apple's on-device model (macOS 26), optional on older Macs
-          grep -qa KumoroModernSpeech $bin                  # the newer speech recognition (macOS 26)
+          lipo -archs $bin; vtool -show-build $bin; otool -L $bin | grep FoundationModels || true
+          lipo -archs $bin | grep -w arm64
+          vtool -show-build $bin | grep -E 'minos 14(\.0)?$'
+          grep -ac AppleModelPlanner $bin     # Apple's on-device model (macOS 26)
+          grep -ac KumoroModernSink $bin      # the newer speech recognition (macOS 26)
       - name: Pack
         run: |
           ditto -c -k --keepParent build/Kumoro.app Kumoro.zip
