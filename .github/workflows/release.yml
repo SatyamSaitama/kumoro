@@ -1,0 +1,83 @@
+# Builds the ready-made Kumoro that install.sh downloads, tries it on clean Macs, and publishes it only if that works.
+# A version tag (v1.0.2) publishes. Pull requests that touch the build do everything except publish.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [install.sh, scripts/build_app.sh, .github/workflows/release.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag matches the app's version
+        if: github.ref_type == 'tag'
+        run: '[ "v$(defaults read "$PWD/Resources/Info.plist" CFBundleShortVersionString)" = "$GITHUB_REF_NAME" ]'
+      - name: Build
+        run: |
+          swift --version; xcrun --show-sdk-version
+          ./scripts/build_app.sh release
+      - name: Every feature is in it
+        run: |
+          app=build/Kumoro.app; bin=$app/Contents/MacOS/Kumoro
+          codesign --verify --strict $app
+          lipo -archs $bin | grep -qx arm64
+          vtool -show-build $bin | grep -q 'minos 14.0'
+          otool -L $bin | grep 'FoundationModels.*weak'     # Apple's on-device model (macOS 26), optional on older Macs
+          grep -qa KumoroModernSpeech $bin                  # the newer speech recognition (macOS 26)
+      - name: Pack
+        run: |
+          ditto -c -k --keepParent build/Kumoro.app Kumoro.zip
+          shasum -a 256 Kumoro.zip > Kumoro.zip.sha256
+          ls -l Kumoro.zip; cat Kumoro.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with: { name: Kumoro, path: Kumoro.zip*, if-no-files-found: error }
+  install:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-15, macos-26] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: Kumoro, path: ready }
+      - name: Take Apple's tools away, like on a new Mac
+        run: |
+          sudo mkdir /tools && sudo mv /Applications/Xcode*.app /Library/Developer/CommandLineTools /tools/
+          sudo xcode-select --reset || true
+          ! xcrun --find swift
+      - name: Install
+        run: time KUMORO_ZIP="file://$PWD/ready/Kumoro.zip" ./install.sh
+      - name: It opens and stays open
+        run: |
+          sleep 15
+          pgrep -fl "/Applications/Kumoro.app/Contents/MacOS/Kumoro"
+          codesign --verify --strict /Applications/Kumoro.app
+          ! ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i kumoro
+      - name: Installing again updates it
+        run: |
+          KUMORO_ZIP="file://$PWD/ready/Kumoro.zip" ./install.sh
+          sleep 8
+          pgrep -fl "/Applications/Kumoro.app/Contents/MacOS/Kumoro"
+      - name: A damaged download is refused
+        run: |
+          mkdir bad && cp ready/Kumoro.zip.sha256 bad/ && head -c 1000000 ready/Kumoro.zip > bad/Kumoro.zip
+          ! KUMORO_ZIP="file://$PWD/bad/Kumoro.zip" ./install.sh
+          pgrep -fl "/Applications/Kumoro.app/Contents/MacOS/Kumoro"
+  publish:
+    if: github.ref_type == 'tag'
+    needs: install
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: Kumoro }
+      - run: gh release create "$GITHUB_REF_NAME" Kumoro.zip Kumoro.zip.sha256 --repo "$GITHUB_REPOSITORY" --verify-tag --title "Kumoro ${GITHUB_REF_NAME#v}" --generate-notes
+        env: { GH_TOKEN: "${{ github.token }}" }
